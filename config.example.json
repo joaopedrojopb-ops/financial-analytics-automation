@@ -1,0 +1,13 @@
+{
+    "pasta_downloads": "./mock_data/Notas_Demo",
+    "pasta_rejeitados": "./mock_data/WARNING",
+    "pasta_dados_gerais": "./mock_data/WARNING/Dados_Gerais_App",
+    "planilha_path": "./mock_data/sample_cnpj_polos.xlsx",
+    "planilha_lyceum_path": "./mock_data/sample_lyceum_ra.xlsx",
+    "planilha_restituicoes_path": "./mock_data/sample_restituicoes.xlsx",
+    "sumatra_path": "C:\\Program Files\\SumatraPDF\\SumatraPDF.exe",
+    "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "impressora": "",
+    "tema_ui": "light",
+    "som_mute": false
+}

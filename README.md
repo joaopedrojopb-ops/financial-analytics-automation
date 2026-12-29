@@ -1,66 +1,129 @@
-# Financial Data Analytics & RPA Automation Pipeline 🚀
+<p align="center">
+  <img src="assets/jarvis_unip_logo.png" alt="J.A.R.V.I.S. UNIP Logo" width="160" />
+</p>
 
-An end-to-end data pipeline and robotic process automation (RPA) solution built with **Python**, **Selenium**, and **SQLite**. Designed to automate invoice data extraction, validate fiscal compliance, streamline Accounts Payable workflows, and maintain an audit-ready relational database.
+<h1 align="center">J.A.R.V.I.S. — Central Financeira & Automação RPA (Portfolio Demo)</h1>
 
----
+<p align="center">
+  <strong>Plataforma desktop modular em Python para automação financeira, OCR fiscal, telemetria em tempo real, governança RBAC e assistente 100% offline.</strong>
+</p>
 
-## 📌 Business Overview & Problem Statement
-
-Corporate financial and tax operations often face heavy bottlenecks when handling tens of thousands of payment records manually:
-- Repetitive, manual validation across institutional ERP systems.
-- Inefficient handling of unstructured document attachments (PDF invoices, receipts).
-- High risk of human error during fiscal and tax status verification.
-- Lack of centralized, queryable logs for auditing and workflow status tracking.
-
-**Objective:** Design and deploy an automated, secure, and fault-tolerant pipeline to parse financial records, validate compliance, interact with the ERP via DOM automation, and persist clean operational data for business intelligence.
-
----
-
-## 🛠️ Tech Stack & Key Libraries
-
-- **Language:** Python 3.10+
-- **Database & Persistence:** SQLite (WAL mode, parameterized queries, RBAC logic)
-- **RPA & Web Scraping:** Selenium WebDriver, Headless Browser execution, DOM injection
-- **Document Processing (OCR):** PyMuPDF (fitz), Tesseract OCR
-- **Data Wrangling:** Pandas, NumPy
-- **APIs & Networking:** Asynchronous REST requests, Rate-limiting throttles
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-07366A?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/UI-Tkinter%20HUD%20Procedural-00C8E8?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Modo-DEMO%20%2F%20MOCK%20Offline-F5C542?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Seguran%C3%A7a-RBAC%20%7C%20PBKDF2%20%7C%20LGPD-10B981?style=for-the-badge" />
+</p>
 
 ---
 
-## 🏛️ System Architecture
-
-1. **Document Ingestion & OCR:**
-   - Automatically polls incoming financial files (PDFs/images).
-   - Uses PyMuPDF and Tesseract OCR to extract supplier metadata, invoice numbers, amounts, and tax withholdings.
-2. **Fiscal & Compliance Validation:**
-   - Integrates with external registry endpoints via REST APIs to verify active company standing and tax compliance before clearing transactions.
-3. **ERP DOM Automation (RPA):**
-   - Headless browser automated sessions navigate the ERP interface.
-   - Executes DOM scripts to reconcile accounts, confirm batch postings, and log transaction tokens.
-4. **Data Persistence & Audit Trail:**
-   - Writes transactional status and timestamps to a secured SQLite database with Write-Ahead Logging (WAL).
-   - Generates structured event logs for auditing, error tracing, and downstream financial reporting.
+> **Aviso de Portfólio & Privacidade:**  
+> Esta é uma versão **100% sanitizada e demonstrativa** para portfólio técnico. Nenhum dado real, CNPJ real, e-mail corporativo, IP interno, caminho de rede, planilha real ou credencial está presente. Todos os arquivos de `mock_data/` são fictícios (`POLO_DEMO_01`, `RA_999999`, `sample_repasse.xlsx`).
 
 ---
 
-## 📈 Key Results & Impact
+## Visão Geral da Arquitetura
 
-- **Volume Handled:** Automated verification and data processing across **20,000+ financial records**.
-- **Efficiency:** Drastically reduced manual data entry and repetitive verification tasks.
-- **Accuracy:** Enforced standardized validation checks, mitigating risks of incorrect payments or tax non-compliance.
-- **Traceability:** Implemented a structured relational audit trail accessible for management reporting and analytics.
+O sistema foi projetado para rodar com **baixo consumo de CPU/memória** (zero Electron/WebView/MP4), usando `tkinter` + `tk.Canvas` procedural animado (`after()` + threads daemon) e isolamento completo de estado em **Modo DEMO/MOCK** (`JARVIS_DEMO_MODE=1`, padrão neste repositório).
+
+```mermaid
+flowchart LR
+    S["Splash Boot HUD"] --> L["AuthDialog (PBKDF2 + RBAC)"]
+    L --> G["ApplicationGUI + Tema Dual + MUTE"]
+    G --> H["JarvisRobotHUD (IDLE / WORKING / SUCCESS / ERROR + Mini-HUD)"]
+    G --> P["Paleta de Comandos (Ctrl+K)"]
+    G --> M["17 Abas Modulares (RPA, OCR, IA Offline, Radar, Telemetria)"]
+    M --> D[("SQLite Demo Local + mock_data/ Read-Only")]
+```
 
 ---
 
-## 🔒 Confidentiality & Sanitization Notice
+## Contas RBAC no Modo DEMO (Sem Rede Corporativa)
 
-*Note: All proprietary endpoints, sensitive corporate credentials, company identifiers, and proprietary ERP references have been completely sanitized and replaced with synthetic/mock data in accordance with strict corporate data governance and NDA policies.*
+Na primeira execução, o banco SQLite local (`%LOCALAPPDATA%\JarvisUNIP_Demo\`) provisiona automaticamente **3 perfis RBAC** para você testar a segregação de acesso:
+
+| Perfil RBAC | Login Demo | Senha Padrão | O que libera |
+|---|---|---|---|
+| **CRIADOR (ADMIN)** | `criador@demo.local` | `Demo@2026` | Acesso total às **17 abas**, incluindo **🛡️ Administração**, gestão de usuários, permissões por aba e auditoria. |
+| **GERENTE** | `gerente@demo.local` | `Demo@2026` | Acesso gerencial (Hub, Repasse, Restituição, Assinaturas, Agenda, Radar, Telemetria). **Administração bloqueada.** |
+| **USER (Operador)** | `operador@demo.local` | `Demo@2026` | Acesso operacional conforme setor/permissões liberadas. **Administração bloqueada.** |
+
+*(Você pode sobrescrever a senha inicial via variável de ambiente `CENTRAL_EAD_ADMIN_PASSWORD`.)*
 
 ---
 
-## 👨‍💻 Author
+## Descrição das Telas & Módulos
 
-**João Pedro Campello**  
-*Data Science Student @ FIAP | Financial & Tax Background*  
-- **LinkedIn:** [linkedin.com/in/joapedrobarbo](https://www.linkedin.com/in/joapedrobarbo)  
-- **GitHub:** [github.com/joaopedrojpb-ops](https://github.com/joaopedrojpb-ops)
+- **Abertura Tecnológica (`JarvisSplashScreen`)**: janela borderless com núcleo orbital animado e telemetria real de boot (banco SQLite, matriz RBAC e status de `mock_data/`).
+- **Tela de Login HUD (`AuthDialog`)**: visual dark-glass de alto contraste, badge dinâmico de perfil RBAC, botão exibir/ocultar senha (`👁`), medidor de força de senha no cadastro e troca obrigatória.
+- **Cabeçalho HUD & Robô Trabalhando (`src/jarvis_hud.py`)**:
+  - Alternância instantânea **☀️ UNIP Claro ↔ 🌌 HUD Dark** (`Ctrl+Shift+T`) e botão **🔊 SOM / 🔇 MUTE**.
+  - Widget animado reagindo aos 4 estados (**`IDLE`**, **`WORKING`**, **`SUCCESS`**, **`ERROR`**) com equalizador espectral, scanner neural, frases bem-humoradas e **📌 Mini-HUD Flutuante** (`Ctrl+Shift+M`).
+  - **Paleta de Comandos (`Ctrl+K`)** e **Consoles Turbinados** (coloração sintática, busca instantânea, cópia e exportação segura).
+- **Novos Módulos Futuristas (`src/jarvis_modulos_futuro.py`)**:
+  - **📡 Radar de Anomalias**: monitora em modo somente leitura as quarentenas de `mock_data/WARNING/`, pendências de fluxo e latência dos diretórios.
+  - **🛰️ Telemetria & Console Rápido**: feed unificado de logs da sessão em modo delta + console rápido do assistente offline.
+- **Módulos Operacionais Integrados (`src/jarvis_app.py`)**:
+  - **🏦 Hub Financeiro** · **📊 Repasse Anual** · **🤖 JARVIS IA (100% Offline)** · **🖨️ Extrator de Notas (OCR + Carimbo)** · **🏢 Consulta CNPJ / Polo** · **🔄 Atualizador CNPJ** · **🎓 Lyceum (RA × Polo)** · **💰 Consulta Restituições** · **💰 Restituição Alunos (Bridge CDP)** · **✍️ Documentos para Assinatura** · **📅 Agenda & Avisos** · **💳 Tratamento Baixa Cartão** · **💸 Conciliação PIX** · **⚙️ Configurações** · **🛡️ Administração & Auditoria**.
+
+---
+
+## Como Rodar em Desenvolvimento
+
+```powershell
+# 1. Instalar dependências
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Executar em Modo DEMO (usa mock_data/ automaticamente)
+python src/jarvis_app.py
+```
+
+---
+
+## Como Gerar o Executável Demo (PyInstaller)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build_demo_exe.ps1
+```
+
+O script empacota `src/jarvis_app.py`, `src/jarvis_hud.py`, `src/jarvis_modulos_futuro.py`, `assets/` e `mock_data/` em `release/JARVIS_UNIP_DEMO.exe` (`--onefile --noconsole`).
+
+---
+
+## Estrutura do Projeto
+
+```text
+jarvis-unip-portfolio/
+├── assets/
+│   ├── jarvis_unip_logo.png
+│   └── jarvis_unip.ico
+├── docs/
+│   └── ARQUITETURA.md
+├── mock_data/
+│   ├── sample_cnpj_polos.xlsx
+│   ├── sample_lyceum_ra.xlsx
+│   ├── sample_repasse.xlsx
+│   ├── sample_restituicoes.xlsx
+│   └── WARNING/                      # Quarentenas fictícias para o Radar
+├── scripts/
+│   └── build_demo_exe.ps1            # Build PyInstaller pronto
+├── src/
+│   ├── jarvis_app.py
+│   ├── jarvis_hud.py
+│   ├── jarvis_modulos_futuro.py
+│   ├── protheus_restituicoes_modulo.py
+│   └── jarvis_observer.py
+├── config.example.json
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Autor
+
+**João Pedro Barbosa** — Engenharia de Automação Financeira, RPA & Sistemas Corporativos em Python.
